@@ -38,11 +38,15 @@
           {{ .Content | replaceRE `(?s)<div class="mermaid">.*?</div>` " " | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 150 }}
         </div>
 
-        <!-- 底部信息 -->
-        <div class="flex items-center text-xs text-gray-400 pl-3 space-x-4">
-          
+        <!-- 底部信息：更新时间、阅读耗时与标签 -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-400 pl-3">
+          {{ if not .Lastmod.IsZero }}
+          <span>更新于 {{ .Lastmod.Format "2006-01-02" }}</span>
+          {{ end }}
+          <span>预计 {{ .ReadingTime }} 分钟</span>
+
           {{ with .Params.tags }}
-          <div class="flex gap-2 relative z-10">
+          <div class="flex flex-wrap gap-2 relative z-10">
             {{ range . }}
             <a href="{{ printf "tags/%s/" (. | urlize) | absLangURL }}" class="bg-green-50 text-primary px-2 py-0.5 rounded hover:bg-primary hover:text-white transition-colors">
               #{{ . }}
@@ -65,7 +69,7 @@
         ← 上一页
       </a>
       {{ else }}
-      <span class="px-4 py-2 text-gray-300 border border-gray-100 rounded-lg text-sm cursor-not-allowed">← 上一页</span>
+      <span class="px-4 py-2 text-gray-400 bg-gray-50 border border-gray-200 rounded-lg text-sm cursor-not-allowed">← 上一页</span>
       {{ end }}
 
       <!-- 页码指示器 -->
@@ -79,7 +83,7 @@
         下一页 →
       </a>
       {{ else }}
-      <span class="px-4 py-2 text-gray-300 border border-gray-100 rounded-lg text-sm cursor-not-allowed">下一页 →</span>
+      <span class="px-4 py-2 text-gray-400 bg-gray-50 border border-gray-200 rounded-lg text-sm cursor-not-allowed">下一页 →</span>
       {{ end }}
     </div>
     {{ end }}

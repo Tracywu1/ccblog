@@ -11,7 +11,16 @@
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
 }
 
-/* 标题间距更像 Typora */
+/* 标题间距更像 Typora，且预留顶部吸顶导航高度避免锚点跳转被遮挡 */
+.markdown-body.typora-like h1,
+.markdown-body.typora-like h2,
+.markdown-body.typora-like h3,
+.markdown-body.typora-like h4,
+.markdown-body.typora-like h5,
+.markdown-body.typora-like h6 {
+  scroll-margin-top: 88px;
+}
+
 .markdown-body.typora-like h1,
 .markdown-body.typora-like h2,
 .markdown-body.typora-like h3,
@@ -52,6 +61,68 @@
   padding: 0.15em 0.35em;
 }
 
+/* 代码块容器：语言标签 + 一键复制 */
+.markdown-body.typora-like .code-block-wrapper {
+  margin: 1.1em 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1220;
+  border: 1px solid #1e293b;
+}
+
+.markdown-body.typora-like .code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.9rem;
+  background: #111a2e;
+  border-bottom: 1px solid #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.markdown-body.typora-like .code-lang {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  user-select: none;
+}
+
+.markdown-body.typora-like .code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.markdown-body.typora-like .code-copy-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.markdown-body.typora-like .code-copy-btn.copied {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.markdown-body.typora-like .code-block-wrapper .highlight {
+  margin: 0;
+}
+
+.markdown-body.typora-like .code-block-wrapper pre {
+  margin: 0;
+  border-radius: 0;
+}
+
 /* 代码块：Typora 常见的深色块感 */
 .markdown-body.typora-like pre {
   background: #0b1220;
@@ -65,6 +136,45 @@
   background: transparent;
   padding: 0;
   color: inherit;
+}
+
+/* Mermaid 图表包装器与点击放大按钮 */
+.markdown-body.typora-like .mermaid-wrapper {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.markdown-body.typora-like .mermaid-wrapper .mermaid {
+  margin: 0;
+  cursor: zoom-in;
+}
+
+.markdown-body.typora-like .mermaid-zoom-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.markdown-body.typora-like .mermaid-zoom-btn:hover {
+  color: #10b981;
+  border-color: #10b981;
+  background: #ecfdf5;
 }
 
 /* 表格更清爽：保留容器内横向滚动，防止窄列被挤成单字竖排 */
@@ -142,40 +252,61 @@
   color: #6b7280;
 }
 
-/* 右侧大纲：独立滚动高度 */
-#toc-scroll{
-  max-height: calc(100vh - 160px); /* 160px 视你的 header 高度可微调 */
-  overflow: auto;
+/* 右侧大纲：独立滚动高度（预留顶部导航与卡片标题栏，避免底部吸顶裁切） */
+#toc-scroll {
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
 }
 
 /* TOC 基础 */
-.toc ul{ list-style:none; padding-left:0; margin:0; }
-.toc li{ margin:6px 0; }
-.toc a{ text-decoration:none; color:#374151; }
-.toc a:hover{ color:#10b981; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc li { margin: 6px 0; }
+.toc a {
+  display: block;
+  text-decoration: none;
+  color: #4b5563;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  line-height: 1.45;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.toc a:hover {
+  color: #10b981;
+  background: #f0fdf4;
+}
+.toc a.toc-active {
+  color: #059669;
+  font-weight: 600;
+  background: #ecfdf5;
+  border-left-color: #10b981;
+}
 
 /* 折叠结构（details/summary） */
-.toc details{ margin:6px 0; }
-.toc summary{
-  list-style:none;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  gap:8px;
+.toc details { margin: 4px 0; }
+.toc summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
-.toc summary::-webkit-details-marker{ display:none; } /* 去掉默认三角 */
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary a { flex: 1; min-width: 0; }
+.toc .toc-leaf { margin: 2px 0; }
 
 /* 自定义箭头 */
-.toc .toc-arrow{
-  width:14px;
-  height:14px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  color:#9ca3af;
-  transition: transform .15s ease;
+.toc .toc-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  transition: transform 0.15s ease;
 }
-.toc details[open] > summary .toc-arrow{ transform: rotate(90deg); }
+.toc details[open] > summary .toc-arrow { transform: rotate(90deg); }
 
 /* 子级缩进 */
-.toc .toc-children{ padding-left:14px; margin-left:6px; border-left:2px solid #f1f5f9; }
+.toc .toc-children { padding-left: 10px; margin-left: 6px; border-left: 1px solid #e5e7eb; }

@@ -1,72 +1,178 @@
 {{ define "main" }}
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+{{ $toc := .TableOfContents }}
+{{ $hasToc := and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
+
+<div class="grid grid-cols-1 {{ if $hasToc }}lg:grid-cols-[minmax(0,1fr)_240px]{{ end }} gap-6 items-start">
 
   <!-- 正文 -->
-  <article class="lg:col-span-9 min-w-0 bg-white rounded-xl shadow-sm border border-gray-100 p-5 sm:p-8">
-    
+  <article class="min-w-0 bg-white rounded-xl shadow-sm border border-gray-100 p-5 sm:p-8">
+
+    <!-- 面包屑导航 -->
+    <nav aria-label="面包屑导航" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-400 mb-4">
+      {{ range .Ancestors.Reverse }}
+        {{ if .IsHome }}
+          <a href="{{ .RelPermalink }}" class="hover:text-primary transition-colors">首页</a>
+          <span aria-hidden="true">/</span>
+        {{ else if ne .Title "Posts" }}
+          <a href="{{ .RelPermalink }}" class="hover:text-primary transition-colors">{{ .Title }}</a>
+          <span aria-hidden="true">/</span>
+        {{ end }}
+      {{ end }}
+      <span class="text-gray-600 font-medium truncate max-w-[240px] sm:max-w-md" aria-current="page">{{ .Title }}</span>
+    </nav>
+
     <header class="mb-8 pb-6 border-b border-gray-100">
       <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 break-words">{{ .Title }}</h1>
-      <div class="flex flex-wrap gap-4 text-sm text-gray-500">
-        <span class="flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+      <!-- 元信息：字数、阅读耗时、更新时间 -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
           </svg>
           {{ .WordCount }} 字
         </span>
+
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          预计阅读 {{ .ReadingTime }} 分钟
+        </span>
+
+        {{ if not .Lastmod.IsZero }}
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          更新于 {{ .Lastmod.Format "2006-01-02" }}
+        </span>
+        {{ end }}
       </div>
+
+      <!-- 可点击标签 -->
+      {{ with .Params.tags }}
+      <div class="flex flex-wrap gap-2 mt-4">
+        {{ range . }}
+        <a href="{{ printf "tags/%s/" (. | urlize) | absLangURL }}" class="text-xs bg-green-50 text-primary px-2.5 py-1 rounded-md hover:bg-primary hover:text-white transition-colors">
+          #{{ . }}
+        </a>
+        {{ end }}
+      </div>
+      {{ end }}
     </header>
 
     <div class="markdown-body typora-like">
       {{ .Content }}
     </div>
 
+    <!-- 上一篇 / 下一篇 -->
+    {{ if or .PrevInSection .NextInSection }}
+    <nav aria-label="文章翻页" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10 pt-6 border-t border-gray-100">
+      <div>
+        {{ with .PrevInSection }}
+        <a href="{{ .RelPermalink }}" class="group block h-full p-4 rounded-xl border border-gray-100 bg-gray-50/70 hover:bg-green-50/60 hover:border-primary/40 transition-all">
+          <div class="text-xs text-gray-400 mb-1">← 上一篇</div>
+          <div class="text-sm font-semibold text-gray-800 group-hover:text-primary transition-colors break-words">{{ .Title }}</div>
+        </a>
+        {{ end }}
+      </div>
+      <div>
+        {{ with .NextInSection }}
+        <a href="{{ .RelPermalink }}" class="group block h-full p-4 rounded-xl border border-gray-100 bg-gray-50/70 hover:bg-green-50/60 hover:border-primary/40 transition-all sm:text-right">
+          <div class="text-xs text-gray-400 mb-1">下一篇 →</div>
+          <div class="text-sm font-semibold text-gray-800 group-hover:text-primary transition-colors break-words">{{ .Title }}</div>
+        </a>
+        {{ end }}
+      </div>
+    </nav>
+    {{ end }}
+
   </article>
 
   <!-- 右侧大纲（PC显示） -->
-<aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 min-w-0">
-  {{ $toc := .TableOfContents }}
-  {{ if and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
-  <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+  {{ if $hasToc }}
+  <aside class="hidden lg:block lg:sticky lg:top-24 min-w-0">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
 
-    <!-- 大纲标题栏（可折叠整块） -->
-<div class="flex flex-nowrap items-center justify-between px-5 py-4 border-b border-gray-100">
-  <div class="text-sm font-bold text-gray-800 whitespace-nowrap">大纲</div>
+      <!-- 大纲标题栏（可折叠整块） -->
+      <div class="flex flex-nowrap items-center justify-between px-4 py-3.5 border-b border-gray-100">
+        <div class="text-sm font-bold text-gray-800 whitespace-nowrap">大纲</div>
 
-  <button type="button" id="toc-toggle"
-    class="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-50 transition whitespace-nowrap"
-    aria-label="切换大纲显示">
-    <!-- eye icon -->
-    <svg id="toc-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-    </svg>
-    <!-- eye-off icon -->
-    <svg id="toc-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M3 3l18 18"/>
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M10.477 10.48a3 3 0 004.243 4.243"/>
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M6.228 6.23C4.62 7.49 3.407 9.21 2.458 12c1.274 4.057 5.065 7 9.542 7 1.69 0 3.284-.418 4.677-1.152"/>
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M9.88 4.243A10.97 10.97 0 0112 5c4.477 0 8.268 2.943 9.542 7a11.04 11.04 0 01-2.12 3.592"/>
-    </svg>
-  </button>
-</div>
+        <button type="button" id="toc-toggle"
+          class="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-50 transition whitespace-nowrap"
+          aria-label="切换大纲显示">
+          <!-- eye icon -->
+          <svg id="toc-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <!-- eye-off icon -->
+          <svg id="toc-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 3l18 18"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10.477 10.48a3 3 0 004.243 4.243"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M6.228 6.23C4.62 7.49 3.407 9.21 2.458 12c1.274 4.057 5.065 7 9.542 7 1.69 0 3.284-.418 4.677-1.152"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9.88 4.243A10.97 10.97 0 0112 5c4.477 0 8.268 2.943 9.542 7a11.04 11.04 0 01-2.12 3.592"/>
+          </svg>
+        </button>
+      </div>
 
-    <!-- 独立滚动区域 -->
-    <div id="toc-scroll" class="px-5 py-4">
-      <nav id="toc" class="toc text-sm text-gray-700">
-        {{ $toc }}
-      </nav>
+      <!-- 独立滚动区域 -->
+      <div id="toc-scroll" class="px-4 py-3.5">
+        <nav id="toc" class="toc text-sm text-gray-700" aria-label="文章大纲">
+          {{ $toc }}
+        </nav>
+      </div>
+
     </div>
+  </aside>
 
+  <!-- 移动端大纲抽屉 -->
+  <div id="mobile-toc-drawer" class="hidden lg:hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="文章目录">
+    <div id="mobile-toc-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <div class="absolute inset-x-0 bottom-0 bg-white rounded-t-2xl shadow-2xl max-h-[75vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <span class="text-sm font-bold text-gray-800">文章目录</span>
+        <button type="button" id="mobile-toc-close" aria-label="关闭目录" class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1">
+        <nav id="mobile-toc-body" class="toc text-sm text-gray-700" aria-label="移动端文章目录"></nav>
+      </div>
+    </div>
   </div>
   {{ end }}
-</aside>
+
 </div>
 
+{{ end }}
+
+{{ define "floating_actions" }}
+{{ $toc := .TableOfContents }}
+{{ $hasToc := and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
+{{ if $hasToc }}
+<button
+  id="mobile-toc-trigger"
+  type="button"
+  aria-label="打开文章目录"
+  aria-expanded="false"
+  aria-controls="mobile-toc-drawer"
+  title="文章目录"
+  class="lg:hidden w-11 h-11 rounded-full bg-white text-gray-600 border border-gray-200 shadow-lg hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 flex items-center justify-center"
+>
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h12M4 18h8"></path>
+  </svg>
+</button>
+{{ end }}
 {{ end }}
