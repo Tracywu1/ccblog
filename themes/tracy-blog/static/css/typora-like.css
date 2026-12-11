@@ -21,10 +21,10 @@
   font-weight: 700;
 }
 
-/* 段落与列表 */
+/* 段落与列表（仅用 padding-left 缩进，避免叠加 margin-left 导致深层列表溢出） */
 .markdown-body.typora-like p { margin: 0.8em 0; }
 .markdown-body.typora-like ul,
-.markdown-body.typora-like ol { margin: 0.8em 0 0.8em 1.3em; }
+.markdown-body.typora-like ol { margin: 0.6em 0; }
 .markdown-body.typora-like li { margin: 0.25em 0; }
 
 /* 引用块更“卡片”一点 */
@@ -119,6 +119,18 @@
 .markdown-body.typora-like ol {
   list-style: decimal !important;
   padding-left: 1.4em !important;
+}
+
+@media (max-width: 640px) {
+  .markdown-body.typora-like ul,
+  .markdown-body.typora-like ol {
+    padding-left: 1.15em !important;
+  }
+
+  .markdown-body.typora-like li > ul,
+  .markdown-body.typora-like li > ol {
+    padding-left: 0.9em !important;
+  }
 }
 
 /* 二级嵌套更像 Typora */
