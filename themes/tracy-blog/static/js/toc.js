@@ -7,7 +7,12 @@
     Array.from(node.children).forEach((li) => {
       const a = li.querySelector(":scope > a");
       const childUl = li.querySelector(":scope > ul");
-      if (!a) return;
+      if (!a) {
+        if (childUl) {
+          frag.appendChild(build(childUl));
+        }
+        return;
+      }
 
       // 有子级：用 details 折叠
       if (childUl) {

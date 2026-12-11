@@ -11,15 +11,13 @@
   <main class="flex-grow container mx-auto px-4 py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
-      <!-- 左侧侧边栏 -->
-      <!-- 修改点 2: col-span-3 占比 25%，并添加 sticky 实现滑动固定 -->
-      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-6 z-10">
+      <!-- 左侧侧边栏：移动端排在正文下方，桌面端保持左侧固定 -->
+      <aside class="order-2 lg:order-1 lg:col-span-3 lg:sticky lg:top-24 space-y-6 z-10 min-w-0">
         {{ partial "sidebar.html" . }}
       </aside>
 
-      <!-- 右侧主要内容 -->
-      <!-- 修改点 3: col-span-9 占比 75%，保证主视觉足够宽敞 -->
-      <div class="lg:col-span-9 min-w-0">
+      <!-- 右侧主要内容：移动端优先展示在首屏 -->
+      <div class="order-1 lg:order-2 lg:col-span-9 min-w-0">
         {{ block "main" . }}{{ end }}
       </div>
       

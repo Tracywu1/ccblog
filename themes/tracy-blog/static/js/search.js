@@ -58,15 +58,31 @@
       loading.classList.add("hidden");
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function highlight(text, q) {
-      if (!text || !q) return text || "";
-      const safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return text.replace(new RegExp(safe, "ig"), (m) => `<mark class="bg-yellow-200/60 rounded px-1">${m}</mark>`);
+      const escapedText = escapeHtml(text);
+      if (!escapedText || !q) return escapedText;
+      const escapedQuery = escapeHtml(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return escapedText.replace(new RegExp(escapedQuery, "ig"), (m) => `<mark class="bg-yellow-200/60 rounded px-1">${m}</mark>`);
     }
 
     function render(results, q = "") {
       list.innerHTML = "";
+      if (!q || q.length < 2) {
+        empty.textContent = "输入至少 2 个字符开始搜索";
+        empty.classList.remove("hidden");
+        return;
+      }
       if (!results || results.length === 0) {
+        empty.textContent = `未找到与「${q}」相关的文章`;
         empty.classList.remove("hidden");
         return;
       }
@@ -80,14 +96,14 @@
         const summary = highlight(summaryRaw, q);
 
         const tags = (item.tags || []).slice(0, 5).map(t =>
-          `<span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">${t}</span>`
+          `<span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">${escapeHtml(t)}</span>`
         ).join("");
 
         const li = document.createElement("li");
         li.innerHTML = `
-          <a class="block p-3 rounded-lg hover:bg-gray-50 transition-colors" href="${item.relpermalink}">
-            <div class="text-sm font-semibold text-gray-800">${title}</div>
-            <div class="text-xs text-gray-500 mt-1 line-clamp-2">${summary}</div>
+          <a class="block p-3 rounded-lg hover:bg-gray-50 transition-colors" href="${escapeHtml(item.relpermalink)}">
+            <div class="text-sm font-semibold text-gray-800 break-words">${title}</div>
+            <div class="text-xs text-gray-500 mt-1 line-clamp-2 break-words">${summary}</div>
             <div class="mt-2 flex gap-2 flex-wrap">${tags}</div>
           </a>
         `;

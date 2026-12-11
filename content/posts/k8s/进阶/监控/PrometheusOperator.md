@@ -67,7 +67,7 @@ graph TD
 
 ### 1. Operator 概述
 - **基本概念**  
-   Operator 是一种基于 K8s 的扩展机制，通过用户自定义的**控制器（Controller）**和**自定义资源（Custom Resource, CR）**实现复杂应用的自动化管理。其核心思想是将运维经验编码为程序逻辑，使应用能够像 K8s 原生资源（如 Deployment、Service）一样被声明式管理。
+   Operator 是一种基于 K8s 的扩展机制，通过用户自定义的 **控制器（Controller）** 和 **自定义资源（Custom Resource, CR）** 实现复杂应用的自动化管理。其核心思想是将运维经验编码为程序逻辑，使应用能够像 K8s 原生资源（如 Deployment、Service）一样被声明式管理。
 
 - **核心作用**  
    - **管理自定义资源**：Operator 监听用户定义的自定义资源（CR）状态变化。
@@ -106,7 +106,7 @@ Prometheus Operator 将监控体系的复杂运维抽象为 K8s 原生资源，�
 ### 1. 核心原理
 1. **基于 K8s 控制器模式**  
 
-   Prometheus Operator 通过**自定义控制器（Controller）**持续**监听（Watch）**与 Prometheus 相关的**自定义资源（CR）**的状态变化。当检测到 CR 的创建、更新或删除事件时，控制器根据预定义的逻辑自动调整底层资源（如 Pod、ConfigMap）的部署与配置。
+   Prometheus Operator 通过 **自定义控制器（Controller）** 持续 **监听（Watch）** 与 Prometheus 相关的 **自定义资源（CR）** 的状态变化。当检测到 CR 的创建、更新或删除事件时，控制器根据预定义的逻辑自动调整底层资源（如 Pod、ConfigMap）的部署与配置。
 
 2. **声明式 API 驱动**  
 

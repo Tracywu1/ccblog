@@ -5,6 +5,8 @@
   color: #1f2937;
   line-height: 1.85;
   font-size: 16px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
 }
@@ -31,6 +33,8 @@
   background: #f8fafc;
   color: #374151;
   padding: 0.8em 1em;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* 行内代码 */
@@ -57,16 +61,24 @@
   color: inherit;
 }
 
-/* 表格更清爽 */
+/* 表格更清爽：保留容器内横向滚动，防止窄列被挤成单字竖排 */
 .markdown-body.typora-like table {
   display: block;
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
-  width: max-content;
+  -webkit-overflow-scrolling: touch;
 }
-.markdown-body.typora-like th,
+.markdown-body.typora-like th {
+  padding: 10px 12px;
+  white-space: nowrap;
+}
 .markdown-body.typora-like td {
   padding: 10px 12px;
+  min-width: 7.5rem;
+}
+.markdown-body.typora-like td:first-child {
+  min-width: 6.5rem;
 }
 
 /* 原始 HTML 图片统一按块展示，避免文字围绕图片错位 */

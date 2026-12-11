@@ -24,12 +24,12 @@
   </a>
 
   {{ if $hasChildren }}
-    <!-- 下拉菜单容器 -->
-    <div class="submenu-container absolute z-50 submenu-safe-area
+    <!-- 下拉菜单容器：一级菜单右对齐，多级子菜单向左侧展开，避免贴近屏幕右侧时溢出裁切 -->
+    <div class="submenu-container absolute z-50
                 {{ if $isRoot }} 
-                  top-full left-0 min-w-[180px] 
+                  submenu-safe-area top-full right-0 min-w-[180px] 
                 {{ else }} 
-                  top-0 left-full ml-1 min-w-[180px] 
+                  submenu-safe-area-left top-0 right-full min-w-[180px] 
                 {{ end }}">
       
       <ul class="bg-white border border-gray-100 shadow-xl rounded-lg py-2">

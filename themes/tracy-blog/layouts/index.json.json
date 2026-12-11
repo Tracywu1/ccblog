@@ -4,13 +4,14 @@
 {{- range $pages -}}
   {{- if not $first -}},{{- end -}}
   {{- $first = false -}}
+  {{- $cleanText := .Content | replaceRE `(?s)<div class="mermaid">.*?</div>` " " | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
   {
     "title": {{ .Title | jsonify }},
     "permalink": {{ .Permalink | jsonify }},
     "relpermalink": {{ .RelPermalink | jsonify }},
     "date": {{ .Date.Format "2006-01-02" | jsonify }},
-    "summary": {{ .Summary | plainify | htmlUnescape | jsonify }},
-    "content": {{ .Plain | htmlUnescape | truncate 500 | jsonify }},
+    "summary": {{ $cleanText | truncate 160 | jsonify }},
+    "content": {{ $cleanText | truncate 500 | jsonify }},
     "tags": {{ with .Params.tags }}{{ . | jsonify }}{{ else }}[]{{ end }}
   }
 {{- end -}}

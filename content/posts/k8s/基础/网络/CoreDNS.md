@@ -67,6 +67,8 @@ tags: ["k8s", "基础", "网络"]
 ##### 2. **验证**：
 
 ```bash
+# 启动临时测试 Pod 验证自定义域名解析
+kubectl run -it --rm dns-test --image=busybox:1.28 --restart=Never -- nslookup <自定义域名>
 ```
 #### **三、为 Pod 定制解析记录**
 **前提条件**：

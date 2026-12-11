@@ -26,16 +26,16 @@
         <div class="absolute left-0 top-0 w-1 h-full bg-gray-200 group-hover:bg-primary transition-colors"></div>
 
         <!-- 标题 -->
-        <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-primary transition-colors pl-3">
+        <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-primary transition-colors pl-3 break-words">
           <a href="{{ .RelPermalink }}" class="block">
             <span class="absolute inset-0 z-0"></span>
             {{ .Title }}
           </a>
         </h2>
 
-        <!-- 摘要 -->
-        <div class="text-gray-600 mb-4 line-clamp-3 leading-relaxed pl-3 text-sm">
-          {{ .Summary | plainify | truncate 150 }}
+        <!-- 摘要（过滤 Mermaid 源码块） -->
+        <div class="text-gray-600 mb-4 line-clamp-3 leading-relaxed pl-3 text-sm break-words">
+          {{ .Content | replaceRE `(?s)<div class="mermaid">.*?</div>` " " | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 150 }}
         </div>
 
         <!-- 底部信息 -->

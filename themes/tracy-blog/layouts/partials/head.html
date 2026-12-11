@@ -24,6 +24,9 @@
     padding-top: 10px;
     margin-top: -5px;
   }
+  .submenu-safe-area-left {
+    padding-right: 8px;
+  }
 
   /* 2. 菜单显示逻辑：只显示当前 hover 的直接子菜单 */
   li.group:hover > .submenu-container {
@@ -37,17 +40,16 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* 3. 三角旋转修复 (新增) */
+  /* 3. 三角旋转修复 */
   /* 默认状态：箭头 */
   .menu-arrow { transition: transform 0.2s; }
   
   /* 一级菜单(root): 默认朝下(0deg)，Hover时朝上(180deg) */
   li.is-root:hover > a > .menu-arrow { transform: rotate(180deg); }
   
-  /* 二级菜单(sub): 默认朝右(-90deg)，Hover时朝下(0deg) */
-  /* 注意：这里用 -90deg 让原本朝下的箭头指向右边 */
-  li.is-sub > a > .menu-arrow { transform: rotate(-90deg); }
-  li.is-sub:hover > a > .menu-arrow { transform: rotate(180deg); }
+  /* 二级菜单(sub): 向左展开，默认朝左(90deg)，Hover时微调为朝下(0deg) */
+  li.is-sub > a > .menu-arrow { transform: rotate(90deg); }
+  li.is-sub:hover > a > .menu-arrow { transform: rotate(0deg); }
 
   .markdown-body .mermaid {
     overflow-x: auto;

@@ -3,10 +3,10 @@
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
   <!-- 正文 -->
-  <article class="lg:col-span-9 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+  <article class="lg:col-span-9 min-w-0 bg-white rounded-xl shadow-sm border border-gray-100 p-5 sm:p-8">
     
     <header class="mb-8 pb-6 border-b border-gray-100">
-      <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ .Title }}</h1>
+      <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 break-words">{{ .Title }}</h1>
       <div class="flex flex-wrap gap-4 text-sm text-gray-500">
         <span class="flex items-center gap-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -24,7 +24,7 @@
   </article>
 
   <!-- 右侧大纲（PC显示） -->
-<aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-24">
+<aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 min-w-0">
   {{ $toc := .TableOfContents }}
   {{ if and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
   <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">

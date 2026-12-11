@@ -1,13 +1,13 @@
-<header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-gray-100 h-16">
-  <div class="container mx-auto px-4 h-full flex items-center justify-between">
+<header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-gray-100">
+  <div class="container mx-auto px-4 h-16 flex items-center justify-between">
     
     <!-- 左侧：Logo -->
-    <a href="{{ .Site.Home.RelPermalink }}" class="text-2xl font-bold text-gray-800 tracking-tight flex items-center">
-      Tracy's<span class="text-primary">Blog</span>
+    <a href="{{ .Site.Home.RelPermalink }}" class="text-2xl font-bold text-gray-800 tracking-tight flex items-center gap-1">
+      <span>Tracy's</span><span class="text-primary">Blog</span>
     </a>
 
     <!-- 中间：桌面端导航 -->
-    <nav class="hidden md:block h-full">
+    <nav class="hidden md:block h-full" aria-label="主导航">
       <ul class="flex items-center h-full space-x-1">
         <!-- 遍历主菜单，Level 设为 1 -->
         {{ range .Site.Menus.main.ByWeight }}
@@ -16,9 +16,95 @@
       </ul>
     </nav>
 
-    <!-- 右侧：移动端菜单图标 (占位) -->
-    <button class="md:hidden text-gray-600 p-2">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+    <!-- 右侧：移动端菜单按钮 -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="md:hidden text-gray-600 hover:text-primary hover:bg-gray-50 p-2 rounded-lg transition-colors"
+      aria-label="打开导航菜单"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg id="mobile-menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+      <svg id="mobile-menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
     </button>
   </div>
+
+  <!-- 移动端折叠导航面板 -->
+  <nav id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto" aria-label="移动端导航">
+    <div class="container mx-auto px-4 py-3">
+      <ul class="space-y-1">
+        <li>
+          <a href="{{ .Site.Home.RelPermalink }}" class="block px-3 py-2.5 text-sm font-medium text-gray-700 rounded-lg hover:bg-green-50 hover:text-primary transition-colors">
+            首页
+          </a>
+        </li>
+        {{ range .Site.Menus.main.ByWeight }}
+          {{ partial "mobile-menu-item.html" (dict "URL" .URL "Name" .Name "HasChildren" .HasChildren "Children" .Children "Level" 1) }}
+        {{ end }}
+        <li class="pt-2 mt-2 border-t border-gray-100">
+          <a id="mobile-jump-search" href="#search-input" class="flex items-center gap-2 px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-green-50 hover:text-primary transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            站内搜索
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
 </header>
+
+<script>
+  (function () {
+    const toggleBtn = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("mobile-menu-icon-open");
+    const iconClose = document.getElementById("mobile-menu-icon-close");
+    const jumpSearch = document.getElementById("mobile-jump-search");
+
+    if (!toggleBtn || !menu) return;
+
+    function setOpen(open) {
+      menu.classList.toggle("hidden", !open);
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      toggleBtn.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+      if (iconOpen) iconOpen.classList.toggle("hidden", open);
+      if (iconClose) iconClose.classList.toggle("hidden", !open);
+    }
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(menu.classList.contains("hidden"));
+    });
+
+    if (jumpSearch) {
+      jumpSearch.addEventListener("click", () => {
+        setOpen(false);
+        const searchInput = document.getElementById("search-input");
+        if (searchInput) {
+          setTimeout(() => {
+            searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            searchInput.focus();
+          }, 50);
+        }
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!menu.classList.contains("hidden") && !menu.contains(e.target) && !toggleBtn.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.classList.contains("hidden")) {
+        setOpen(false);
+      }
+    });
+  })();
+</script>
