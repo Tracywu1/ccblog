@@ -8,6 +8,9 @@ theme = 'tracy-blog'
 [pagination]
 pagerSize = 3
 
+[frontmatter]
+  lastmod = [":git", "lastmod", "date", "publishDate"]
+
 [outputs]
 home = ["HTML", "JSON"]
 

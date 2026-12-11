@@ -181,7 +181,7 @@
       if (link) {
         closeDrawer();
       }
-    });
+    }, true);
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !drawer.classList.contains("hidden")) {
