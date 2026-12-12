@@ -28,7 +28,7 @@
   <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-100 dark:border-slate-800 p-6 text-center hover:shadow-md transition-all duration-300">
     <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-slate-800 p-1 group">
       <!-- 头像增加轻微放大效果 -->
-      <img src="{{ .Site.Params.avatar }}" alt="{{ .Site.Params.author }}" class="w-full h-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105">
+      <img src="{{ .Site.Params.avatar | relURL }}" alt="{{ .Site.Params.author }}" class="w-full h-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105">
     </div>
     <h2 class="font-bold text-xl text-gray-800 dark:text-slate-100">{{ .Site.Params.author }}</h2>
     <p class="text-xs text-gray-400 dark:text-slate-400 mt-1 bg-gray-50 dark:bg-slate-800 inline-block px-2.5 py-1 rounded-full">Python / Go / 云原生</p>

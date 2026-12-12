@@ -30,7 +30,7 @@ isPlainText = true
 [params]
   description = "记录技术，分享生活"
   author = "CC"
-  avatar = "https://ui-avatars.com/api/?name=CC&background=10b981&color=fff&size=128" # 示例头像
+  avatar = "img/avatar.jpg"
   
   # 侧边栏公告
   wechat = "gzcxw0923"

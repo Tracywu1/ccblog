@@ -18,6 +18,9 @@
 <meta property="og:description" content="{{ $pageDesc }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
+{{- with .Site.Params.avatar }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- end }}
 <script>
   (function () {
     try {
