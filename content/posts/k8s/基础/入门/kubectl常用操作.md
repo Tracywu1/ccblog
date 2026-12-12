@@ -1233,9 +1233,6 @@ kubectl logs <kube-proxy-pod> -n kube-system
 
 控制**容器进程**的重启行为
 
-```
-```
-
 
 
 ```mermaid

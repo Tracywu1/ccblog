@@ -12,7 +12,7 @@ pagerSize = 3
   lastmod = [":git", "lastmod", "date", "publishDate"]
 
 [outputs]
-home = ["HTML", "JSON"]
+home = ["HTML", "JSON", "RSS"]
 
 [outputFormats.JSON]
 mediaType = "application/json"

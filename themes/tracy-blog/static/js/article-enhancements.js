@@ -282,10 +282,37 @@
     });
   }
 
+  function initReadingProgress() {
+    const bar = document.getElementById("reading-progress-bar");
+    const article = document.querySelector("article");
+    if (!bar || !article) return;
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const rect = article.getBoundingClientRect();
+      const articleTop = window.scrollY + rect.top;
+      const scrollable = Math.max(article.offsetHeight - window.innerHeight + 120, 1);
+      const progressed = Math.min(Math.max(window.scrollY - articleTop + 80, 0), scrollable);
+      const pct = Math.min(100, Math.max(0, (progressed / scrollable) * 100));
+      bar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
   function init() {
     enhanceCodeBlocks();
     initLightbox();
     initBackToTop();
+    initReadingProgress();
   }
 
   if (document.readyState === "loading") {

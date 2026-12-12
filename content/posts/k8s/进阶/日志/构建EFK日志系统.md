@@ -165,7 +165,7 @@ E --> F[Kibana]
    - **查询**：基于 ES 索引进行实时搜索与聚合分析。
 ## 五、安装 EFK
 ### **1. 安装 Elasticsearch 集群**
-#### 1**.1 准备与规划**
+#### **1.1 准备与规划**
 
 1. **创建名称空间**  
    
@@ -1034,6 +1034,7 @@ kafka-console-consumer.sh \
 - **构建镜像**：  
   
   ```bash
+  docker build -t fluentd-kafka:latest .
   ```
 ##### **2. 修改 Fluentd 配置（ConfigMap）**  
 更新 `fluentd-configmap.yaml` 的 `output.conf` 部分：  

@@ -1,5 +1,10 @@
 {{ define "main" }}
 
+<!-- 顶部阅读进度条（紧贴吸顶导航栏下方） -->
+<div id="reading-progress-track" class="fixed top-16 left-0 right-0 h-[2.5px] z-40 pointer-events-none bg-transparent" aria-hidden="true">
+  <div id="reading-progress-bar" class="h-full w-0 bg-primary transition-[width] duration-75 ease-out"></div>
+</div>
+
 {{ $toc := .TableOfContents }}
 {{ $hasToc := and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
 
