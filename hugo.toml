@@ -29,7 +29,7 @@ isPlainText = true
 
 [params]
   description = "记录技术，分享生活"
-  author = "CC"
+  author = "Tracy Wu"
   avatar = "img/avatar.jpg"
   
   # 侧边栏公告
