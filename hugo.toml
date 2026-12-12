@@ -33,7 +33,7 @@ isPlainText = true
   avatar = "img/avatar.jpg"
   
   # 侧边栏公告
-  wechat = "gzcxw0923"
+  email = "tracywu0409@gmail.com"
 
 [params.giscus]
   enabled = true

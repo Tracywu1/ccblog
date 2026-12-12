@@ -50,9 +50,9 @@
     <div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
     <h3 class="font-bold text-gray-800 dark:text-slate-100 mb-3 text-lg">站点公告</h3>
     <div class="text-sm text-gray-600 dark:text-slate-300 space-y-3">
-      <p class="flex items-center bg-gray-50 dark:bg-slate-800 p-2 rounded">
-        <span class="text-xs text-gray-400 dark:text-slate-400 mr-2">微信</span>
-        <span class="text-primary font-mono font-medium">{{ .Site.Params.wechat | default "Admin" }}</span>
+      <p class="flex items-center gap-2 bg-gray-50 dark:bg-slate-800 p-2 rounded">
+        <span class="text-xs text-gray-400 dark:text-slate-400 shrink-0">邮箱</span>
+        <a href="mailto:{{ .Site.Params.email }}" class="text-xs text-primary font-mono font-medium hover:underline break-all">{{ .Site.Params.email }}</a>
       </p>
       <p class="leading-relaxed text-gray-500 dark:text-slate-400">{{ .Site.Params.notice | default "欢迎来到我的技术博客。" }}</p>
     </div>
