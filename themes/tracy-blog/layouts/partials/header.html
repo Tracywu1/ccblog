@@ -106,6 +106,7 @@
           localStorage.setItem("theme", isDark ? "dark" : "light");
         } catch (_) {}
         syncThemeAria();
+        window.dispatchEvent(new CustomEvent("tracy-theme-change", { detail: { dark: isDark } }));
       });
     }
 

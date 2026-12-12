@@ -1,0 +1,56 @@
+{{ $giscus := .Site.Params.giscus }}
+{{ if and $giscus $giscus.enabled }}
+<section id="comments" class="mt-10 pt-8 border-t border-gray-100 dark:border-slate-800" aria-label="文章评论">
+  <div class="flex items-center justify-between mb-5">
+    <h2 class="text-lg font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+      <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+      </svg>
+      <span>评论区</span>
+    </h2>
+    <span class="text-xs text-gray-400 dark:text-slate-500">基于 GitHub Discussions</span>
+  </div>
+
+  <div id="giscus-container" class="min-h-[120px]"></div>
+
+  <script>
+    (function () {
+      const container = document.getElementById("giscus-container");
+      if (!container) return;
+
+      function getGiscusTheme() {
+        return document.documentElement.classList.contains("dark") ? "transparent_dark" : "light";
+      }
+
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-repo", {{ $giscus.repo }});
+      script.setAttribute("data-repo-id", {{ $giscus.repoId }});
+      script.setAttribute("data-category", {{ $giscus.category }});
+      script.setAttribute("data-category-id", {{ $giscus.categoryId }});
+      script.setAttribute("data-mapping", {{ $giscus.mapping | default "pathname" }});
+      script.setAttribute("data-strict", {{ $giscus.strict | default "0" }});
+      script.setAttribute("data-reactions-enabled", {{ $giscus.reactionsEnabled | default "1" }});
+      script.setAttribute("data-emit-metadata", {{ $giscus.emitMetadata | default "0" }});
+      script.setAttribute("data-input-position", {{ $giscus.inputPosition | default "top" }});
+      script.setAttribute("data-theme", getGiscusTheme());
+      script.setAttribute("data-lang", {{ $giscus.lang | default "zh-CN" }});
+      script.setAttribute("data-loading", {{ $giscus.loading | default "lazy" }});
+      container.appendChild(script);
+
+      function syncGiscusTheme() {
+        const iframe = document.querySelector("iframe.giscus-frame");
+        if (!iframe || !iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: getGiscusTheme() } } },
+          "https://giscus.app"
+        );
+      }
+
+      window.addEventListener("tracy-theme-change", syncGiscusTheme);
+    })();
+  </script>
+</section>
+{{ end }}

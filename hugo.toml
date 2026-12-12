@@ -35,6 +35,20 @@ isPlainText = true
   # 侧边栏公告
   wechat = "gzcxw0923"
 
+[params.giscus]
+  enabled = true
+  repo = "Tracywu1/ccblog"
+  repoId = "R_kgDOQhgpoQ"
+  category = "Announcements"
+  categoryId = "DIC_kwDOQhgpoc4DNRz_"
+  mapping = "pathname"
+  strict = "0"
+  reactionsEnabled = "1"
+  emitMetadata = "0"
+  inputPosition = "top"
+  lang = "zh-CN"
+  loading = "lazy"
+
 # --- 核心：多级菜单配置 (Weight 决定排序) ---
 [menu]
 
