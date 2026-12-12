@@ -4,15 +4,15 @@
 {{ if $hasChildren }}
 <li>
   <details class="group/mobile">
-    <summary class="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-gray-700 rounded-lg hover:bg-green-50 hover:text-primary cursor-pointer list-none select-none">
+    <summary class="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-gray-700 dark:text-slate-200 rounded-lg hover:bg-green-50 dark:hover:bg-slate-800 hover:text-primary cursor-pointer list-none select-none">
       <a href="{{ .URL | absLangURL }}" class="flex-1 text-left" onclick="event.stopPropagation()">{{ .Name }}</a>
-      <span class="ml-2 p-1 text-gray-400 transition-transform duration-200 group-open/mobile:rotate-180">
+      <span class="ml-2 p-1 text-gray-400 dark:text-slate-500 transition-transform duration-200 group-open/mobile:rotate-180">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
         </svg>
       </span>
     </summary>
-    <ul class="mt-1 ml-3 pl-3 border-l border-gray-100 space-y-1">
+    <ul class="mt-1 ml-3 pl-3 border-l border-gray-100 dark:border-slate-800 space-y-1">
       {{ range .Children.ByWeight }}
         {{ partial "mobile-menu-item.html" (dict "URL" .URL "Name" .Name "HasChildren" .HasChildren "Children" .Children "Level" (add $level 1)) }}
       {{ end }}
@@ -21,7 +21,7 @@
 </li>
 {{ else }}
 <li>
-  <a href="{{ .URL | absLangURL }}" class="block px-3 py-2.5 text-sm font-medium text-gray-700 rounded-lg hover:bg-green-50 hover:text-primary transition-colors">
+  <a href="{{ .URL | absLangURL }}" class="block px-3 py-2.5 text-sm font-medium text-gray-700 dark:text-slate-200 rounded-lg hover:bg-green-50 dark:hover:bg-slate-800 hover:text-primary transition-colors">
     {{ .Name }}
   </a>
 </li>

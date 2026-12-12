@@ -94,12 +94,14 @@
     });
   }
 
-  function initDiagramLightbox() {
+  function initLightbox() {
     const mermaidNodes = document.querySelectorAll(".markdown-body .mermaid");
-    if (mermaidNodes.length === 0) return;
+    const contentImages = document.querySelectorAll(".markdown-body img");
+    if (mermaidNodes.length === 0 && contentImages.length === 0) return;
 
     let overlay = null;
     let stage = null;
+    let titleEl = null;
     let scaleLabel = null;
     let currentScale = 1;
 
@@ -110,18 +112,18 @@
       overlay.className = "fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex flex-col items-center justify-center p-4";
       overlay.setAttribute("role", "dialog");
       overlay.setAttribute("aria-modal", "true");
-      overlay.setAttribute("aria-label", "图表放大预览");
+      overlay.setAttribute("aria-label", "大图预览");
 
       overlay.innerHTML = `
-        <div class="w-full max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-          <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-gray-50">
-            <span class="text-sm font-semibold text-gray-700">图表放大预览</span>
+        <div class="w-full max-w-6xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-gray-100 dark:border-slate-800">
+          <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/80">
+            <span id="lb-title" class="text-sm font-semibold text-gray-700 dark:text-slate-200">放大预览</span>
             <div class="flex items-center gap-2">
-              <button type="button" id="lb-zoom-out" class="px-2.5 py-1 text-xs font-medium bg-white border border-gray-200 rounded-md hover:bg-gray-100 text-gray-700">－</button>
-              <span id="lb-scale" class="text-xs font-mono text-gray-500 min-w-[44px] text-center">100%</span>
-              <button type="button" id="lb-zoom-in" class="px-2.5 py-1 text-xs font-medium bg-white border border-gray-200 rounded-md hover:bg-gray-100 text-gray-700">＋</button>
-              <button type="button" id="lb-reset" class="px-2.5 py-1 text-xs font-medium bg-white border border-gray-200 rounded-md hover:bg-gray-100 text-gray-700">重置</button>
-              <button type="button" id="lb-close" aria-label="关闭预览" class="ml-2 px-2.5 py-1 text-xs font-medium bg-gray-800 text-white rounded-md hover:bg-gray-700">关闭</button>
+              <button type="button" id="lb-zoom-out" class="px-2.5 py-1 text-xs font-medium bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-md hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200">－</button>
+              <span id="lb-scale" class="text-xs font-mono text-gray-500 dark:text-slate-400 min-w-[44px] text-center">100%</span>
+              <button type="button" id="lb-zoom-in" class="px-2.5 py-1 text-xs font-medium bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-md hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200">＋</button>
+              <button type="button" id="lb-reset" class="px-2.5 py-1 text-xs font-medium bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-md hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200">重置</button>
+              <button type="button" id="lb-close" aria-label="关闭预览" class="ml-2 px-2.5 py-1 text-xs font-medium bg-gray-800 dark:bg-primary text-white rounded-md hover:bg-gray-700 dark:hover:bg-primary_hover">关闭</button>
             </div>
           </div>
           <div id="lb-stage-wrap" class="overflow-auto p-6 bg-white flex-1">
@@ -132,6 +134,7 @@
 
       document.body.appendChild(overlay);
       stage = overlay.querySelector("#lb-stage");
+      titleEl = overlay.querySelector("#lb-title");
       scaleLabel = overlay.querySelector("#lb-scale");
 
       function applyScale() {
@@ -167,22 +170,10 @@
         }
       });
 
-      overlay._openWithSvg = (svg) => {
-        const clone = svg.cloneNode(true);
-        const viewBox = clone.getAttribute("viewBox");
-        if (viewBox) {
-          const parts = viewBox.split(/[\s,]+/).map(Number);
-          if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
-            clone.style.width = `${Math.max(parts[2], 720)}px`;
-            clone.style.maxWidth = "none";
-            clone.style.height = "auto";
-          }
-        } else {
-          clone.style.maxWidth = "none";
-          clone.style.minWidth = "720px";
-        }
+      overlay._openWithContent = (node, title) => {
+        if (titleEl) titleEl.textContent = title || "放大预览";
         stage.innerHTML = "";
-        stage.appendChild(clone);
+        stage.appendChild(node);
         currentScale = 1;
         applyScale();
         overlay.classList.remove("hidden");
@@ -190,6 +181,7 @@
       };
     }
 
+    // 1. Mermaid 图表放大
     mermaidNodes.forEach((node) => {
       if (node.parentElement && node.parentElement.classList.contains("mermaid-wrapper")) return;
 
@@ -210,8 +202,21 @@
       const openDiagram = () => {
         const svg = node.querySelector("svg");
         if (!svg) return;
+        const clone = svg.cloneNode(true);
+        const viewBox = clone.getAttribute("viewBox");
+        if (viewBox) {
+          const parts = viewBox.split(/[\s,]+/).map(Number);
+          if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+            clone.style.width = `${Math.max(parts[2], 720)}px`;
+            clone.style.maxWidth = "none";
+            clone.style.height = "auto";
+          }
+        } else {
+          clone.style.maxWidth = "none";
+          clone.style.minWidth = "720px";
+        }
         ensureModal();
-        overlay._openWithSvg(svg);
+        overlay._openWithContent(clone, "图表放大预览");
       };
 
       zoomBtn.addEventListener("click", (e) => {
@@ -223,6 +228,40 @@
       node.parentNode.insertBefore(wrapper, node);
       wrapper.appendChild(zoomBtn);
       wrapper.appendChild(node);
+    });
+
+    // 2. 正文图片放大（仅对加载成功的图片启用）
+    function enableImageZoom(img) {
+      if (img.dataset.zoomBound === "1") return;
+      if (!img.complete || img.naturalWidth === 0) return;
+
+      img.dataset.zoomBound = "1";
+      img.classList.add("zoomable-image");
+      if (!img.title) img.title = "点击放大查看图片";
+
+      img.addEventListener("click", (e) => {
+        const parentLink = img.closest("a");
+        if (parentLink) e.preventDefault();
+
+        const preview = document.createElement("img");
+        preview.src = img.currentSrc || img.src;
+        preview.alt = img.alt || "图片预览";
+        preview.style.maxWidth = "none";
+        preview.style.height = "auto";
+        preview.style.display = "block";
+        preview.style.borderRadius = "8px";
+
+        ensureModal();
+        overlay._openWithContent(preview, img.alt && img.alt !== "img" ? img.alt : "图片放大预览");
+      });
+    }
+
+    contentImages.forEach((img) => {
+      if (img.complete) {
+        enableImageZoom(img);
+      } else {
+        img.addEventListener("load", () => enableImageZoom(img), { once: true });
+      }
     });
   }
 
@@ -245,7 +284,7 @@
 
   function init() {
     enhanceCodeBlocks();
-    initDiagramLightbox();
+    initLightbox();
     initBackToTop();
   }
 

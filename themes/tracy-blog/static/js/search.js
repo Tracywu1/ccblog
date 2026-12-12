@@ -96,14 +96,14 @@
         const summary = highlight(summaryRaw, q);
 
         const tags = (item.tags || []).slice(0, 5).map(t =>
-          `<span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">${escapeHtml(t)}</span>`
+          `<span class="text-xs bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 px-2 py-0.5 rounded">${escapeHtml(t)}</span>`
         ).join("");
 
         const li = document.createElement("li");
         li.innerHTML = `
-          <a class="block p-3 rounded-lg hover:bg-gray-50 transition-colors" href="${escapeHtml(item.relpermalink)}">
-            <div class="text-sm font-semibold text-gray-800 break-words">${title}</div>
-            <div class="text-xs text-gray-500 mt-1 line-clamp-2 break-words">${summary}</div>
+          <a class="block p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800/80 transition-colors" href="${escapeHtml(item.relpermalink)}">
+            <div class="text-sm font-semibold text-gray-800 dark:text-slate-100 break-words">${title}</div>
+            <div class="text-xs text-gray-500 dark:text-slate-400 mt-1 line-clamp-2 break-words">${summary}</div>
             <div class="mt-2 flex gap-2 flex-wrap">${tags}</div>
           </a>
         `;

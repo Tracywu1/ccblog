@@ -10,13 +10,13 @@
 <li class="group relative px-1 h-full flex items-center {{ if $isRoot }}is-root{{ else }}is-sub{{ end }}">
   
   <a href="{{ .URL | absLangURL }}" 
-     class="flex items-center justify-between w-full px-4 py-2 text-sm font-medium text-gray-700 rounded-md 
-            hover:text-primary hover:bg-green-50 transition-colors cursor-pointer whitespace-nowrap">
+     class="flex items-center justify-between w-full px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-200 rounded-md 
+            hover:text-primary dark:hover:text-primary hover:bg-green-50 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap">
     <span>{{ .Name }}</span>
     
     {{ if $hasChildren }}
       <!-- 图标：统一使用向下箭头，方向由 CSS rotate 控制 -->
-      <svg class="menu-arrow w-3 h-3 ml-2 text-gray-400" 
+      <svg class="menu-arrow w-3 h-3 ml-2 text-gray-400 dark:text-slate-500" 
            fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
       </svg>
@@ -32,7 +32,7 @@
                   submenu-safe-area-left top-0 right-full min-w-[180px] 
                 {{ end }}">
       
-      <ul class="bg-white border border-gray-100 shadow-xl rounded-lg py-2">
+      <ul class="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-xl rounded-lg py-2">
         {{ range .Children.ByWeight }}
           {{ partial "menu-item.html" (dict "URL" .URL "Name" .Name "HasChildren" .HasChildren "Children" .Children "Level" (add $.Level 1)) }}
         {{ end }}

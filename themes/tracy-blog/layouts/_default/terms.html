@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="space-y-8">
+
+  <!-- 页头 -->
+  <div class="pb-3 pl-1 border-b border-gray-100 dark:border-slate-800 flex flex-wrap items-baseline justify-between gap-2">
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-slate-100">全部标签</h1>
+    <span class="text-xs font-medium text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-slate-800 px-3 py-1 rounded-full">
+      共 {{ len .Data.Terms }} 个标签
+    </span>
+  </div>
+
+  <!-- 标签云卡片 -->
+  <div class="bg-white dark:bg-slate-900 rounded-xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-slate-800">
+    {{ if gt (len .Data.Terms) 0 }}
+    <div class="flex flex-wrap gap-3">
+      {{ range .Data.Terms.ByCount }}
+      {{ $name := .Page.Title }}
+      {{ if eq (lower .Name) "k8s" }}{{ $name = "K8s" }}{{ else if eq (lower .Name) "helm" }}{{ $name = "Helm" }}{{ end }}
+      <a href="{{ .Page.RelPermalink }}"
+         class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800/80 border border-gray-100 dark:border-slate-700 hover:bg-green-50 dark:hover:bg-emerald-950/60 hover:border-primary/50 transition-all duration-200">
+        <span class="text-sm sm:text-base font-medium text-gray-700 dark:text-slate-200 group-hover:text-primary transition-colors">
+          #{{ $name }}
+        </span>
+        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-gray-500 dark:text-slate-400 group-hover:bg-primary group-hover:text-white transition-colors">
+          {{ .Count }}
+        </span>
+      </a>
+      {{ end }}
+    </div>
+    {{ else }}
+    <p class="text-center text-gray-400 dark:text-slate-500 py-10">暂无标签</p>
+    {{ end }}
+  </div>
+
+</div>
+{{ end }}

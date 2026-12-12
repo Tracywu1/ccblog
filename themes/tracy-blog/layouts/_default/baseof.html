@@ -3,7 +3,7 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body class="bg-[#f8fafc] text-slate-600 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-[#f8fafc] dark:bg-slate-950 text-slate-600 dark:text-slate-300 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
   
   {{ partial "header.html" . }}
 
@@ -44,7 +44,7 @@
       type="button"
       aria-label="回到顶部"
       title="回到顶部"
-      class="hidden w-11 h-11 rounded-full bg-white text-gray-600 border border-gray-200 shadow-lg hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 flex items-center justify-center"
+      class="hidden w-11 h-11 rounded-full bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-200 border border-gray-200 dark:border-slate-700 shadow-lg hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 flex items-center justify-center"
     >
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
